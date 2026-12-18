@@ -25,12 +25,13 @@ public:
         // XXXX XXX XXX \r\n
 
         // 1、获取第一行
-        std::string first_line_str = Util::GetFirstline(inbufer, KSep_Line);
+        std::string first_line_str = Util::GetFirstline(inbuffer, KSep_Line);
         if (first_line_str.empty() == true)
         {
             return;
         }
-        std::cout << first_line_str << std::endl;
+        std::cout << "\n"
+                  << first_line_str << std::endl;
 
         // 2、解析 req 字段
         std::stringstream ss(first_line_str);
@@ -79,7 +80,7 @@ public:
     std::string suffix; // 文件后缀
     int size;           // 文件大小
 
-    std::string inbufer; // 存储请求
+    std::string inbuffer; // 存储请求
 };
 
 class HttpResponse

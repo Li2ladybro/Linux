@@ -16,7 +16,7 @@ bool Get(HttpRequest &req, HttpResponse &resp)
 {
     cout << "\n----------------reqstart----------------\n";
 
-    cout << req.inbufer;
+    cout << req.inbuffer;
 
     req.parse();
 
@@ -29,32 +29,37 @@ bool Get(HttpRequest &req, HttpResponse &resp)
 
     cout << "--------------------reqend----------------\n";
 
-    string respline = "HTTP/1.1 307 Temporary Redirect\r\n";
+    // string respline = "HTTP/1.1 307 Temporary Redirect\r\n";
+    string respline = "HTTP/1.1 200 OK\r\n";
 
     string respheader = Util::SuffixToHeaderType(req.suffix);
+
+    // 服务器向浏览器写入Cookie
+    // 往后，每次的http请求，都会携带历史曾经携带的所有cookie信息，帮助服务器进行鉴权
+    respheader += "Set-Cookie: 我是你嗲=123457asdc; Max-Age=34\r\n"; // Max-Age:cookie失效时间
 
     string content_len = "Content-Length: " + to_string(req.size) + "\r\n";
 
     string resblank = "\r\n";
     // string boby = "Hello Word";
 
-    string boby;
+    string body;
 
-    if (false == Util::ReadFile(req.path, &boby))
+    if (false == Util::ReadFile(req.path, &body))
     {
-        Util::ReadFile(K404_Page, &boby);
+        Util::ReadFile(K404_Page, &body);
         respline = "HTTP/1.1 404 Not Found\r\n";
-        content_len = "Content-Length: " + to_string(boby.size()) + "\r\n";
+        content_len = "Content-Length: " + to_string(body.size()) + "\r\n";
     }
 
     resp.outbuffer = respline;
     resp.outbuffer += respheader;
     resp.outbuffer += content_len;
 
-    resp.outbuffer += "Location: http://www.baidu.com\r\n"; // 响应添加临时重定向
+    // resp.outbuffer += "Location:https://www.byhy.net/py/qt/qt_02/\r\n"; // 响应添加临时重定向
 
     resp.outbuffer += resblank;
-    resp.outbuffer += boby;
+    resp.outbuffer += body;
 
     cout << "\n--------------respstart----------------\n";
     cout << respheader;

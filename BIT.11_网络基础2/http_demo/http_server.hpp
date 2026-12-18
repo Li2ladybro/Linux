@@ -96,7 +96,7 @@ namespace Server
             if (n > 0)
             {
                 inbuffer[n] = 0;
-                req.inbufer = inbuffer;
+                req.inbuffer = inbuffer;
                 _func(req, resp);
                 // _funcs[req.path](req, resp);
                 send(sock, resp.outbuffer.c_str(), resp.outbuffer.size(), 0);
